@@ -1,0 +1,110 @@
+{
+  "NSE_EQ|INE376G01013": {
+    "ltp": 4,
+    "full_market": 0
+  },
+  "NSE_EQ|INE427F01016": {
+    "ltp": 4,
+    "full_market": 0
+  },
+  "NSE_EQ|INE438A01022": {
+    "ltp": 4,
+    "full_market": 0
+  },
+  "NSE_EQ|INE045601023": {
+    "ltp": 6,
+    "full_market": 0
+  },
+  "NSE_EQ|INE276G01015": {
+    "ltp": 4,
+    "full_market": 0
+  },
+  "NSE_EQ|INE382Z01011": {
+    "ltp": 4,
+    "full_market": 0
+  },
+  "NSE_EQ|INE919I01024": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE0SRI01019": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE865C01022": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE883F01010": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_FO|70184": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70170": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70171": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70172": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70177": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70178": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70179": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70173": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70174": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70175": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70176": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_FO|70180": {
+    "ltp": 2,
+    "full_market": 0
+  },
+  "NSE_EQ|INE814H01029": {
+    "ltp": 4,
+    "full_market": 0
+  },
+  "NSE_EQ|INE735M01018": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE742F01042": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE00PV01013": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE0NZW01014": {
+    "ltp": 2,
+    "full_market": 0
+  }
+}

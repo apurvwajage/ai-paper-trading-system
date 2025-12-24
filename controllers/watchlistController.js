@@ -1,0 +1,141 @@
+const upstoxFeed = require("../utils/upstoxSocketInstance");
+const axios = require("axios");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
+const User = require("../models/user-model");
+const Equity = require("../models/equities-model");
+const Holdings = require("../models/holding-model");
+const Watchlist = require("../models/watchlist-model");
+const Order = require("../models/order-model");
+const { getLatestPrices } = require("../utils/latestPrice");
+
+const upstox = require("../utils/upstoxSocketInstance");
+
+
+
+exports.createWatchlist = async (req, res) => {
+  try {
+    const token = req.cookies.token;
+    if (!token) return res.status(401).json({ msg: "Unauthorized" });
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.userId;
+    const watchlists = await Watchlist.find({ user: userId }).sort({
+      createdAt: -1,
+    });
+
+    if (watchlists.length == 5) {
+      console.log("You cannot create more watchlists");
+      return;
+    }
+
+    const new_watchlist = new Watchlist({
+      user: userId,
+    });
+    await new_watchlist.save();
+    console.log("Watchlist created successfully!!");
+    return;
+  } catch (err) {
+    console.log(err.message);
+  }
+};
+
+
+//Function for rendering watchlist
+exports.renderWatchlist = async (req, res) => {
+  try {
+    const watchlist = await Watchlist.findById(req.params.id,);
+
+    const instrument_key = watchlist.stocks.map(w => w.instrument_key);
+
+    upstox.subscribe_ltp(instrument_key);
+
+    const watchlist_ltp = await getLatestPrices(instrument_key, process.env.UPSTOX_ACCESS_TOKEN);
+
+
+
+    res.json(watchlist_ltp);
+  } catch (err) {
+    console.log(err.message);
+  }
+};
+
+// Function to add stock to a watchlist
+exports.addStock = async (req, res) => {
+  try {
+    const token = req.cookies.token;
+    if (!token) return res.status(401).json({ msg: "Unauthorized" });
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.userId;
+
+    const watchlist = await Watchlist.findById(req.params.watchlist);
+
+    if (!watchlist) return res.status(404).json({ msg: "Watchlist not found" });
+
+    if (watchlist.user.toString() !== userId) {
+      return res
+        .status(403)
+        .json({ msg: "Not allowed to modify this watchlist" });
+    }
+    // Prevent duplicate stock entry
+    const exists = watchlist.stocks.some(
+      (stock) => stock.symbol === req.params.symbol
+    );
+    if (exists) {
+      return res.status(400).json({ msg: "Stock already in watchlist" });
+    }
+
+    watchlist.stocks.push({ symbol: req.params.symbol, instrument_key: req.params.instrument_key });
+
+    await watchlist.save();
+    return res.status(200).json({ msg: "Stock added", watchlist });
+  } catch (err) {
+    console.log(err.message);
+    return res.status(500).json({ msg: "Server error" });
+  }
+};
+
+//Under Construction
+// Function to add stock to a watchlist
+exports.removeStock = async (req, res) => {
+  try {
+    console.log("inside the remove stock function");
+    const token = req.cookies.token;
+    if (!token) return res.status(401).json({ msg: "Unauthorized" });
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.userId;
+    console.log("inside the remove stock function 2222");
+    const watchlist = await Watchlist.findOneAndUpdate(
+      { _id: req.params.watchlist },
+      { $pull: { stocks: { symbol: req.params.symbol } } },
+      { new: true }
+    );
+    console.log("inside the remove stock function 33333");
+    if (!watchlist) return res.status(404).json({ msg: "Watchlist not found" });
+
+    if (watchlist.user.toString() !== userId) {
+      return res
+        .status(403)
+        .json({ msg: "Not allowed to modify this watchlist" });
+    }
+    console.log("inside the remove stock function 4444");
+
+    return res.status(200).json({ msg: "Stock deleted", watchlist });
+  } catch (err) {
+    console.log(err.message);
+    return res.status(500).json({ msg: "Server error" });
+  }
+};
+
+
+// //Render watchlist
+// exports.renderWatchlist = async (req, res) => {
+//     const watchlistSymbols = ["NSE_EQ|INE002A01018", "NSE_EQ|INE467B01029"];
+
+//   // Subscribe to these symbols
+//   upstoxFeed.subscribe(watchlistSymbols);
+
+//   res.render("watchlist", { symbols: watchlistSymbols });
+// }
