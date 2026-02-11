@@ -22,9 +22,12 @@ exports.getLatestPrices = async (instrumentKeys, accessToken) => {
       // console.log("We are fetching ltp prices: ");
       // console.log(response.data.data);
       const prices = {};
-      for (const [key, value] of Object.entries(response.data.data)) {
-        prices[value.instrument_token] = value;
-      }
+      for (const [instrument_key, value] of Object.entries(response.data.data)) {
+      prices[instrument_key] = {
+        last_price: value.last_price ?? value.last_traded_price,
+        instrument_key
+      };
+    }
 
       return prices;
     } catch (error) {

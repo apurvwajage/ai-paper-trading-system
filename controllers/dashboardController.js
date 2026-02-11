@@ -66,8 +66,6 @@ exports.getDashboard = async (req, res) => {
       // Merge by common `instrument_key`
       const merged = holdings.map(h => {
         const latestPrice = holdings_ltp[h.instrument_key] || 0; // fallback if missing
-        console.log("merger part here: ");
-        console.log(latestPrice);
         return {
           ...h.toObject(),   // convert mongoose doc to plain object if needed
           latestPrice
@@ -129,8 +127,6 @@ exports.getDashboard = async (req, res) => {
 
     const latestPriceIndices = await getLatestPrices(indices, process.env.UPSTOX_ACCESS_TOKEN);
 
-    console.log("Index Prices:  ");
-    console.log(latestPriceIndices);
 
     //Add the change and percent we have created for smoother changes
     res.render("user/dashboard", {

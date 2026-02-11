@@ -11,34 +11,6 @@ const upstox = require("../utils/upstoxSocketInstance");
 const { getLatestPrices, getFullMarket } = require("../utils/latestPrice");
 
 
-exports.buyStock = async (req, res) => {
-  try{
-    const token = req.cookies.token;
-    if (!token) return res.status(401).json({ msg: "Unauthorized" });
-    
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const userId = decoded.userId;
-    
-    
-    const {price, quantity, tax, instrument_key} = req.body;
-
-    const order = new Order({
-      user: userId,
-      instrument_key: instrument_key,
-      quantity: quantity,
-      order_type: "BUY",
-      price: price + tax,
-      status: "OPEN",
-    });
-
-    await order.save();
-
-    upstox.subscribeFullMarket([instrument_key]);
-  }catch(err) {
-    console.error("Error: ",err.message);
-  }
-}
-
 exports.searchStocks = async (req, res) => {
   try {
     try {

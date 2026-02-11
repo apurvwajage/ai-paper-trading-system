@@ -2,7 +2,7 @@ const express = require("express");
 const router = express.Router();
 const { searchStocks, unsubscribeAll, showStockDetails, unsubscribeStockDetails } = require("../controllers/userController");
 const { getFundsPage, addFunds, withdrawFunds } = require("../controllers/fundsController");
-const { getOrderPage } = require("../controllers/ordersController");
+const { getOrderPage, placeOrder, cancelOrder } = require("../controllers/ordersController");
 const { getHoldingsPage } = require("../controllers/holdingsController");
 const { getPositionsPage } = require("../controllers/positionsController");
 const { getDashboard } = require("../controllers/dashboardController");
@@ -29,6 +29,8 @@ router.get("/trade-journal", (req, res) => {
 router.post("/funds/add", addFunds);
 
 router.post("/funds/withdraw", withdrawFunds);
+
+router.post("/user/orders", placeOrder)
 
 router.post("/search", searchStocks);
 

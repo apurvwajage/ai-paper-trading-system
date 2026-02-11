@@ -92,7 +92,13 @@ class UpstoxSocket extends EventEmitter{
 
                 if (ltp !== undefined) {
                 // update local cache
-                this.ltpData[instrumentKey] = ltp;
+                if (!this.ltpData[instrumentKey]) {
+                    this.ltpData[instrumentKey] = {};
+                }
+
+                this.ltpData[instrumentKey].lastTradedPrice = ltp;
+                this.ltpData[instrumentKey].closingPrice = cp;
+
                 // console.log("feed data: ",feed);  Remove later just for debugging
 
 
@@ -124,7 +130,9 @@ class UpstoxSocket extends EventEmitter{
                 }
             }
         }catch(err){
-            console.log("Error: ",err.message);
+            console.error("🔥 FULL ERROR OBJECT 🔥");
+            console.error(err);           // <-- prints stack trace
+            console.error(err.stack);     // <-- exact file + line
         }
         });
 

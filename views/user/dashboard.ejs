@@ -42,6 +42,19 @@
       .treemap-item:hover {
         opacity: 0.8;
       }
+
+        .order-type-btn {
+          color: #6b7280;
+        }
+        .order-type-btn.active {
+          background-color: rgba(59,130,246,0.15);
+          color: #2563eb;
+          font-weight: 600;
+        }
+        .dark .order-type-btn.active {
+          background-color: rgba(59,130,246,0.25);
+          color: #93c5fd;
+        }
     </style>
   </head>
   <body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
@@ -638,10 +651,10 @@
                   id="stockSymbol"
                   class="text-2xl font-bold text-gray-900 dark:text-white"
                 >
-                  RELIANCE
+                  --
                 </h1>
                 <p class="text-sm text-gray-500 dark:text-gray-400">
-                  Reliance Industries Limited • NSE
+                  --
                 </p>
               </div>
               <div class="text-right">
@@ -649,325 +662,10 @@
                   id="stockPrice"
                   class="text-3xl font-bold text-gray-900 dark:text-white"
                 >
-                  ₹2,456.75
+                  --
                 </div>
                 <div id="stockChange" class="text-lg profit">
-                  +23.45 (+0.96%)
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <!-- Chart and Market Data -->
-            <div class="space-y-6">
-              <!-- Price Chart -->
-              <div
-                class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700"
-              >
-                <h3
-                  class="text-lg font-semibold text-gray-900 dark:text-white mb-4"
-                >
-                  Price Chart
-                </h3>
-                <div
-                  class="h-64 bg-gray-100 dark:bg-gray-700 rounded flex items-center justify-center"
-                >
-                  <span class="text-gray-500 dark:text-gray-400"
-                    >Chart visualization would go here</span
-                  >
-                </div>
-              </div>
-
-              <!-- Market Depth -->
-              <div
-                class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700"
-              >
-                <h3
-                  class="text-lg font-semibold text-gray-900 dark:text-white mb-4"
-                >
-                  Market Depth
-                </h3>
-                <div class="grid grid-cols-2 gap-4">
-                  <div>
-                    <h4
-                      class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2"
-                    >
-                      BID
-                    </h4>
-                    <div class="space-y-1">
-                      <div class="flex justify-between text-xs">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >2,456.50</span
-                        >
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >1,250</span
-                        >
-                      </div>
-                      <div class="flex justify-between text-xs">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >2,456.25</span
-                        >
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >2,100</span
-                        >
-                      </div>
-                      <div class="flex justify-between text-xs">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >2,456.00</span
-                        >
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >850</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-                  <div>
-                    <h4
-                      class="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2"
-                    >
-                      ASK
-                    </h4>
-                    <div class="space-y-1">
-                      <div class="flex justify-between text-xs">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >2,457.00</span
-                        >
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >950</span
-                        >
-                      </div>
-                      <div class="flex justify-between text-xs">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >2,457.25</span
-                        >
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >1,800</span
-                        >
-                      </div>
-                      <div class="flex justify-between text-xs">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >2,457.50</span
-                        >
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >1,200</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- AI Analysis and Key Stats -->
-            <div class="space-y-6">
-              <!-- AI Recommendation -->
-              <div
-                class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700"
-              >
-                <h3
-                  class="text-lg font-semibold text-gray-900 dark:text-white mb-4"
-                >
-                  XAI Recommendation
-                </h3>
-                <div class="space-y-4">
-                  <div class="flex items-center space-x-3">
-                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
-                    <span class="font-medium text-green-600 dark:text-green-400"
-                      >BUY</span
-                    >
-                    <span class="text-sm text-gray-500 dark:text-gray-400"
-                      >Confidence: 78%</span
-                    >
-                  </div>
-                  <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                    <p class="text-sm text-gray-700 dark:text-gray-300">
-                      Based on technical analysis and market trends, RELIANCE
-                      shows strong bullish momentum. The stock has broken above
-                      key resistance levels with good volume support.
-                      Fundamentally, the company's diversification into digital
-                      and retail segments provides long-term growth potential.
-                    </p>
-                  </div>
-                  <div class="space-y-2">
-                    <div class="flex justify-between text-sm">
-                      <span class="text-gray-600 dark:text-gray-400"
-                        >Target Price:</span
-                      >
-                      <span class="font-medium text-gray-900 dark:text-white"
-                        >₹2,650</span
-                      >
-                    </div>
-                    <div class="flex justify-between text-sm">
-                      <span class="text-gray-600 dark:text-gray-400"
-                        >Stop Loss:</span
-                      >
-                      <span class="font-medium text-gray-900 dark:text-white"
-                        >₹2,350</span
-                      >
-                    </div>
-                    <div class="flex justify-between text-sm">
-                      <span class="text-gray-600 dark:text-gray-400"
-                        >Time Horizon:</span
-                      >
-                      <span class="font-medium text-gray-900 dark:text-white"
-                        >3-6 months</span
-                      >
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Sentiment Analysis -->
-              <div
-                class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700"
-              >
-                <h3
-                  class="text-lg font-semibold text-gray-900 dark:text-white mb-4"
-                >
-                  Sentiment Analysis
-                </h3>
-                <div class="space-y-4">
-                  <div class="flex items-center justify-between">
-                    <span class="text-sm text-gray-600 dark:text-gray-400"
-                      >Overall Sentiment</span
-                    >
-                    <span class="font-medium text-green-600 dark:text-green-400"
-                      >Bullish</span
-                    >
-                  </div>
-                  <div class="space-y-3">
-                    <div>
-                      <div class="flex justify-between text-sm mb-1">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >Positive</span
-                        >
-                        <span class="text-green-600 dark:text-green-400"
-                          >65%</span
-                        >
-                      </div>
-                      <div
-                        class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2"
-                      >
-                        <div
-                          class="bg-green-500 h-2 rounded-full"
-                          style="width: 65%"
-                        ></div>
-                      </div>
-                    </div>
-                    <div>
-                      <div class="flex justify-between text-sm mb-1">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >Neutral</span
-                        >
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >20%</span
-                        >
-                      </div>
-                      <div
-                        class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2"
-                      >
-                        <div
-                          class="bg-gray-400 h-2 rounded-full"
-                          style="width: 20%"
-                        ></div>
-                      </div>
-                    </div>
-                    <div>
-                      <div class="flex justify-between text-sm mb-1">
-                        <span class="text-gray-600 dark:text-gray-400"
-                          >Negative</span
-                        >
-                        <span class="text-red-600 dark:text-red-400">15%</span>
-                      </div>
-                      <div
-                        class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2"
-                      >
-                        <div
-                          class="bg-red-500 h-2 rounded-full"
-                          style="width: 15%"
-                        ></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3">
-                    <p class="text-sm text-blue-700 dark:text-blue-300">
-                      Recent news and social media sentiment indicates positive
-                      outlook due to strong quarterly results and expansion in
-                      renewable energy sector.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Key Statistics -->
-              <div
-                class="bg-white dark:bg-gray-800 rounded-lg p-6 border border-gray-200 dark:border-gray-700"
-              >
-                <h3
-                  class="text-lg font-semibold text-gray-900 dark:text-white mb-4"
-                >
-                  Key Statistics
-                </h3>
-                <div class="grid grid-cols-2 gap-4">
-                  <div class="space-y-3">
-                    <div class="flex justify-between">
-                      <span class="text-sm text-gray-600 dark:text-gray-400"
-                        >Market Cap</span
-                      >
-                      <span
-                        class="text-sm font-medium text-gray-900 dark:text-white"
-                        >₹16.6L Cr</span
-                      >
-                    </div>
-                    <div class="flex justify-between">
-                      <span class="text-sm text-gray-600 dark:text-gray-400"
-                        >P/E Ratio</span
-                      >
-                      <span
-                        class="text-sm font-medium text-gray-900 dark:text-white"
-                        >24.5</span
-                      >
-                    </div>
-                    <div class="flex justify-between">
-                      <span class="text-sm text-gray-600 dark:text-gray-400"
-                        >52W High</span
-                      >
-                      <span
-                        class="text-sm font-medium text-gray-900 dark:text-white"
-                        >₹2,968</span
-                      >
-                    </div>
-                  </div>
-                  <div class="space-y-3">
-                    <div class="flex justify-between">
-                      <span class="text-sm text-gray-600 dark:text-gray-400"
-                        >Volume</span
-                      >
-                      <span
-                        class="text-sm font-medium text-gray-900 dark:text-white"
-                        >45.2L</span
-                      >
-                    </div>
-                    <div class="flex justify-between">
-                      <span class="text-sm text-gray-600 dark:text-gray-400"
-                        >Dividend Yield</span
-                      >
-                      <span
-                        class="text-sm font-medium text-gray-900 dark:text-white"
-                        >0.35%</span
-                      >
-                    </div>
-                    <div class="flex justify-between">
-                      <span class="text-sm text-gray-600 dark:text-gray-400"
-                        >52W Low</span
-                      >
-                      <span
-                        class="text-sm font-medium text-gray-900 dark:text-white"
-                        >₹2,220</span
-                      >
-                    </div>
-                  </div>
+                  --
                 </div>
               </div>
             </div>
@@ -1146,85 +844,8 @@
               </div>
             `).join("");
 
-        // const bidPrice = data.marketLevel.bidAskQuote[0]?.bidP || "-";
-        // const askPrice = data.marketLevel.bidAskQuote[0]?.askP || "-";
-
         if (bidEl) bidEl.innerHTML = buyHTML;
         if (askEl) askEl.innerHTML = sellHTML;
-
-
-        // const feed = data.feeds;
-        // console.log("feeds: ",feeds);
-
-        // Iterate through all instruments in feeds
-        // Object.keys(feeds).forEach(instrumentKey => {
-        //   const marketData = feeds[instrumentKey].fullFeed.marketFF;
-
-        //   // ---- Update LTP and Price Change ----
-        //   const priceEls = document.querySelectorAll(`[data-instrument="${instrumentKey}"][data-field="price"]`);
-        //   const changeEls = document.querySelectorAll(`[data-instrument="${instrumentKey}"][data-field="priceChange"]`);
-
-        //   const lastTradedPrice = marketData.ltpc.ltp;
-        //   const closingPrice = marketData.ltpc.cp;
-
-        //   // Update all price elements
-        //   priceEls.forEach(el => {
-        //     el.innerText = lastTradedPrice;
-        //   });
-
-        //   // Update all change elements
-        //   const change = lastTradedPrice - closingPrice;
-        //   const changePercent = (change / closingPrice) * 100;
-        //   const sign = change > 0 ? "+" : "";
-
-        //   const changeClass =
-        //     change > 0
-        //       ? "text-green-600 dark:text-green-400"
-        //       : change < 0
-        //       ? "text-red-600 dark:text-red-400"
-        //       : "text-gray-500 dark:text-gray-400";
-
-        //   changeEls.forEach(el => {
-        //     el.classList.remove(
-        //       "text-green-600",
-        //       "dark:text-green-400",
-        //       "text-red-600",
-        //       "dark:text-red-400",
-        //       "text-gray-500",
-        //       "dark:text-gray-400"
-        //     );
-        //     el.classList.add(...changeClass.split(" "));
-        //     el.innerText = `${sign}${change.toFixed(2)} (${sign}${changePercent.toFixed(2)}%)`;
-        //   });
-
-        //   // ---- Update OHLC ----
-        //   const ohlc = marketData.marketOHLC.ohlc[0]; // Assuming first OHLC interval
-        //   if (ohlc) {
-        //     const openEl = document.getElementById(instrumentKey + "|open");
-        //     const highEl = document.getElementById(instrumentKey + "|high");
-        //     const lowEl = document.getElementById(instrumentKey + "|low");
-        //     const closeEl = document.getElementById(instrumentKey + "|close");
-
-        //     if (openEl)  openEl.innerText  = ohlc.open;
-        //     if (highEl)  highEl.innerText  = ohlc.high;
-        //     if (lowEl)   lowEl.innerText   = ohlc.low;
-        //     if (closeEl) closeEl.innerText = ohlc.close;
-        //   }
-
-        //   // ---- Update Volume ----
-        //   const volEl = document.getElementById(instrumentKey + "|volume");
-        //   if (volEl) volEl.innerText = marketData.marketOHLC.ohlc[0]?.vol || "-";
-
-        //   // ---- Update Market Depth (best bid/ask) ----
-        //   const bidEl = document.getElementById(instrumentKey + "|sell");
-        //   const askEl = document.getElementById(instrumentKey + "|buy");
-
-        //   const bidPrice = marketData.marketLevel.bidAskQuote[0]?.bidP || "-";
-        //   const askPrice = marketData.marketLevel.bidAskQuote[0]?.askP || "-";
-
-        //   if (bidEl) bidEl.innerText = bidPrice;
-        //   if (askEl) askEl.innerText = askPrice;
-        // });
       });
 
       //-----------------End of live prices streaming---------------
@@ -1489,45 +1110,318 @@
 
             const sign = stock.change > 0 ? "+" : "";
             //The pricing logic will be handled afterwards rt now i am only helping with CRUD operations.
-            return `
-                        <div class="px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer watchlist-item group" 
-                            data-instrument_key="${stock.instrument_key}" data-price="n/a" data-change="n/a" data-percent="n/a">
-                            <div class="flex justify-between items-center">
-                                <div class="flex-1">
-                                    <div class="text-sm font-medium text-gray-900 dark:text-white">${stock.symbol}</div>
-                                    <div class="text-xs text-gray-500 dark:text-gray-400">NSE</div>
-                                </div>
-                                <div class="text-right flex-1">
-                                  <div data-instrument="${stock.instrument_key}" data-field="price" class="text-sm font-medium text-gray-900 dark:text-white">
-                                    ${stock.latestPrice}
-                                  </div>
-                                  <div data-instrument="${stock.instrument_key}" data-field="priceChange" class="text-xs 
-                                              ${ changeClass }">
-                                      ${sign}${(stock.change).toFixed(2)}
-                                ( ${sign}${(stock.percent).toFixed(2)}% )
-                                  </div>
-                                </div>
 
-                                <button class="ml-2 opacity-0 group-hover:opacity-100 p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded remove-stock" 
-                                        onclick = "removeFromWatchlist('${stock.symbol}')" title="Remove from watchlist">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    `;
+
+            return `
+              <div 
+                class="relative px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 watchlist-item group"
+                data-instrument_key="${stock.instrument_key}"
+              >
+
+                <!-- CENTER BUY / SELL BUTTONS -->
+                <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition pointer-events-none group-hover:pointer-events-auto z-20">
+                  <div class="flex space-x-2 bg-white/90 dark:bg-gray-800/90 px-3 py-1 rounded-full shadow">
+                    <button
+                      class="order-btn w-8 h-8 rounded-full bg-green-500 text-white font-bold hover:bg-green-600 cursor-pointer"
+                      onclick="openOrderModalUI('${stock.instrument_key}', '${stock.symbol}', '${stock.latestPrice}', 'BUY')"
+                    >
+                      B
+                    </button>
+
+                    <button
+                      class="order-btn w-8 h-8 rounded-full bg-red-500 text-white font-bold hover:bg-red-600 cursor-pointer"
+                      onclick="event.stopPropagation(); openOrderModalUI('${stock.instrument_key}', '${stock.symbol}', '${stock.latestPrice}', 'SELL')"
+                    >
+                      S
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ROW CONTENT -->
+                <div class="flex justify-between items-center relative z-15">
+                  <div class="flex-1">
+                    <div class="text-sm font-medium text-gray-900 dark:text-white">
+                      ${stock.symbol}
+                    </div>
+                    <div class="text-xs text-gray-500 dark:text-gray-400">NSE</div>
+                  </div>
+
+                  <div class="text-right flex-1">
+                    <div
+                      data-instrument="${stock.instrument_key}"
+                      data-field="price"
+                      class="text-sm font-medium text-gray-900 dark:text-white"
+                    >
+                      ₹${stock.latestPrice}
+                    </div>
+                    <div
+                      data-instrument="${stock.instrument_key}"
+                      data-field="priceChange"
+                      class="text-xs ${changeClass}"
+                    >
+                      ${sign}${stock.change.toFixed(2)} (${sign}${stock.percent.toFixed(2)}%)
+                    </div>
+                  </div>
+                  <button class="ml-2 opacity-0 group-hover:opacity-100 p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded remove-stock relative z-50 pointer-events-auto" 
+                  onclick = "removeFromWatchlist(event, '${stock.symbol}')" title="Remove from watchlist">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                      </svg>
+                  </button>
+                </div>
+                
+              </div>
+              
+            `;
+
           })
           .join("");
 
-        // Reattach click handlers for stock details
-        document.querySelectorAll(".watchlist-item").forEach((item) => {
-          item.addEventListener("click", function (e) {
-            if (e.target.closest(".remove-stock")) return;
-            showStockDetail(this.getAttribute("data-instrument_key"));
+          if (!container.dataset.clickBound) {
+            container.addEventListener("click", function (e) {
+
+              // If Buy/Sell button was clicked, do NOTHING here
+              if (e.target.closest(".order-btn")) {
+                return;
+              }
+
+              // Otherwise → open stock detail
+              const row = e.target.closest(".watchlist-item");
+              if (row) {
+                showStockDetail(row.dataset.instrument_key);
+              }
+            });
+
+            container.dataset.clickBound = "true";
+          }
+
+      }
+
+      function openOrderModalUI(instrument_key, symbol, ltp, side) {
+        if (document.getElementById("orderModal")) return;
+
+        const modal = document.createElement("div");
+        modal.id = "orderModal";
+        modal.className =
+          "fixed inset-0 bg-black/60 flex items-center justify-center z-50";
+
+        modal.innerHTML = `
+          <div class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 
+                      rounded-2xl w-[380px] p-6 shadow-xl">
+
+            <!-- HEADER -->
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h3 class="text-lg font-semibold">
+                  ${side} Order
+                </h3>
+                <p class="text-sm text-gray-500 dark:text-gray-400">${symbol}</p>
+              </div>
+              <button onclick="closeOrderModalUI()" 
+                      class="text-gray-500 hover:text-gray-800 dark:hover:text-gray-200">
+                ✕
+              </button>
+            </div>
+
+            <!-- LTP -->
+            <div class="mb-4 text-sm text-gray-600 dark:text-gray-400">
+              LTP: <span class="font-semibold">₹${ltp}</span>
+            </div>
+
+            <!-- ORDER TYPE -->
+            <div class="flex bg-gray-200 dark:bg-gray-800 rounded-lg p-1 mb-4">
+              <button class="order-type-btn flex-1 py-1 text-sm rounded-md active"
+                      data-type="MARKET">
+                Market
+              </button>
+              <button class="order-type-btn flex-1 py-1 text-sm rounded-md"
+                      data-type="LIMIT">
+                Limit
+              </button>
+            </div>
+
+            <!-- INPUTS -->
+            <div class="space-y-3">
+              <div>
+                <label class="text-xs text-gray-500 dark:text-gray-400">Quantity</label>
+                <input id="orderQty" type="number" min="1" value="1"
+                  class="w-full p-2 rounded-lg bg-white dark:bg-gray-800 
+                        border border-gray-300 dark:border-gray-700 
+                        focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+
+              <div>
+                <label class="text-xs text-gray-500 dark:text-gray-400">Price</label>
+                <input id="orderPrice" type="number" value="${ltp}" disabled
+                  class="w-full p-2 rounded-lg 
+                        bg-gray-200 dark:bg-gray-700
+                        border border-gray-300 dark:border-gray-600"
+                />
+              </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex justify-between items-center mt-6">
+              <button onclick="closeOrderModalUI()"
+                      class="text-sm text-gray-600 dark:text-gray-400 hover:underline">
+                Cancel
+              </button>
+
+              <button id="placeOrderBtn"
+                class="${
+                  side === "BUY"
+                    ? "bg-green-600 hover:bg-green-700"
+                    : "bg-red-600 hover:bg-red-700"
+                } text-white px-6 py-2 rounded-lg font-semibold">
+                ${side}
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        setupOrderTypeToggle(ltp);
+        setupPlaceOrder(symbol, instrument_key, side);
+      }
+
+      function setupOrderTypeToggle(ltp) {
+        const buttons = document.querySelectorAll(".order-type-btn");
+        const priceInput = document.getElementById("orderPrice");
+
+        buttons.forEach(btn => {
+          btn.addEventListener("click", () => {
+            buttons.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const type = btn.dataset.type;
+
+            if (type === "MARKET") {
+              priceInput.value = ltp;
+              priceInput.disabled = true;
+              priceInput.classList.add("bg-gray-200", "dark:bg-gray-700");
+            } else {
+              priceInput.disabled = false;
+              priceInput.focus();
+              priceInput.classList.remove("bg-gray-200", "dark:bg-gray-700");
+            }
           });
         });
       }
+
+      function setupPlaceOrder(symbol, instrument_key, side) {
+        const btn = document.getElementById("placeOrderBtn");
+
+        btn.addEventListener("click", async () => {
+          const qty = Number(document.getElementById("orderQty").value);
+          const priceInput = document.getElementById("orderPrice");
+          const orderTypeBtn =
+            document.querySelector(".order-type-btn.active");
+
+          if (!orderTypeBtn) {
+            alert("Select order type");
+            return;
+          }
+
+          const orderType = orderTypeBtn.dataset.type; // MARKET / LIMIT
+
+          // Basic validation
+          if (!qty || qty <= 0) {
+            alert("Quantity must be greater than 0");
+            return;
+          }
+
+          let limitPrice = null;
+
+          if (orderType === "LIMIT") {
+            limitPrice = Number(priceInput.value);
+            if (!limitPrice || limitPrice <= 0) {
+              alert("Enter a valid limit price");
+              return;
+            }
+          }
+
+          // ✅ PAYLOAD EXACTLY AS BACKEND EXPECTS
+          const orderPayload = {
+            symbol,
+            instrument_key,          // REQUIRED
+            quantity: qty,           // REQUIRED
+            side,                    // BUY / SELL
+            order_type: orderType,   // MARKET / LIMIT
+            limit_price: limitPrice  // null for MARKET
+          };
+
+          try {
+            btn.disabled = true;
+            btn.textContent = "Placing...";
+
+            const res = await fetch("/user/orders", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(orderPayload)
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+              throw new Error(data.message || "Order placement failed");
+            }
+
+            console.log("ORDER SAVED:", data);
+
+            // Optional UI feedback
+            showNotification("Order placed successfully", "success");
+
+            closeOrderModalUI();
+
+          } catch (err) {
+            console.error("Order error:", err);
+            alert(err.message || "Something went wrong while placing order");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = side;
+          }
+        });
+      }
+
+      function closeOrderModalUI() {
+        const modal = document.getElementById("orderModal");
+        if (modal) modal.remove();
+      }
+
+
+      //Delete this commented part
+      // return `
+            //             <div class="px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer watchlist-item group" 
+            //                 data-instrument_key="${stock.instrument_key}" data-price="n/a" data-change="n/a" data-percent="n/a">
+            //                 <div class="flex justify-between items-center">
+            //                     <div class="flex-1">
+            //                         <div class="text-sm font-medium text-gray-900 dark:text-white">${stock.symbol}</div>
+            //                         <div class="text-xs text-gray-500 dark:text-gray-400">NSE</div>
+            //                     </div>
+            //                     <div class="text-right flex-1">
+            //                       <div data-instrument="${stock.instrument_key}" data-field="price" class="text-sm font-medium text-gray-900 dark:text-white">
+            //                         ${stock.latestPrice}
+            //                       </div>
+            //                       <div data-instrument="${stock.instrument_key}" data-field="priceChange" class="text-xs 
+            //                                   ${ changeClass }">
+            //                           ${sign}${(stock.change).toFixed(2)}
+            //                     ( ${sign}${(stock.percent).toFixed(2)}% )
+            //                       </div>
+            //                     </div>
+
+            //                     <button class="ml-2 opacity-0 group-hover:opacity-100 p-1 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded remove-stock" 
+            //                             onclick = "removeFromWatchlist('${stock.symbol}')" title="Remove from watchlist">
+            //                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            //                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            //                         </svg>
+            //                     </button>
+            //                 </div>
+            //             </div>
+            //         `;
 
       async function createWatchlist() {
         await fetch(`/createWatchlist`);
@@ -1575,7 +1469,8 @@
 
 
       //Removes stock from watchlist
-      async function removeFromWatchlist(symbol) {
+      async function removeFromWatchlist(event, symbol) {
+        event.stopPropagation();
         const res = await fetch(`/user/remove/${symbol}/${currentWatchlist}`)
           .then((res) =>
             res.json().then((data) => ({ status: res.status, body: data }))
@@ -1741,6 +1636,34 @@
                     </h1>
                     
                   </div>
+                  <div class="flex space-x-2">
+                    <button
+                      class="px-4 py-1.5 rounded-md text-sm font-semibold
+                            bg-green-600 hover:bg-green-700 text-white"
+                      onclick="openOrderModalUI(
+                        '${stock.symbol}',
+                        '${stock.instrument_key}',
+                        '${stock.last_price}',
+                        'BUY'
+                      )"
+                    >
+                      Buy
+                    </button>
+
+                    <button
+                      class="px-4 py-1.5 rounded-md text-sm font-semibold
+                            bg-red-600 hover:bg-red-700 text-white"
+                      onclick="openOrderModalUI(
+                        '${stock.symbol}',
+                        '${stock.instrument_key}',
+                        '${stock.last_price}',
+                        'SELL'
+                      )"
+                    >
+                      Sell
+                    </button>
+                  </div>
+
                   <div class="text-right">
                     <div
                       data-instrument="${stock.instrument_key}" data-field="price"
@@ -2031,17 +1954,13 @@
               .getElementById("stockDetailContent")
               .classList.remove("hidden");
 
-            // Optional: add back button click to hide stock detail
-            document.getElementById("backToDashboard").addEventListener("click", async () => {
-              //---------------- unsubscribing logic remaining---------------------------
+            //Checking if back button exists. If yes -> add the on click even listener
 
-              const res = await fetch(`/unsubscribeStock/${currentStockDetails}`);
+            const backBtn = document.getElementById("backToDashboard");
 
-
-              currentStockDetails = null;
-              document.getElementById("dashboardContent").classList.remove("hidden");
-              container.classList.add("hidden");
-            });
+            if(backBtn){
+              backBtn.onclick = () => handleBackToDashboard(container);
+            }
 
         } catch (err) {
             console.error("Error rendering stock detail:", err);
@@ -2049,165 +1968,24 @@
         }
 
 
+        //Function to handle the back to Dashboard functionality
+        async function handleBackToDashboard(container) {
+          try {
+            if (currentStockDetails) {
+              fetch(`/unsubscribeStock/${currentStockDetails}`)
+                .catch(err => console.warn("Unsubscribe failed", err));
+            }
 
-      // async function showStockDetail(instrument_key) {
+            currentStockDetails = null;
 
-      //   currentStockDetails = instrument_key;
+            document.getElementById("dashboardContent").classList.remove("hidden");
+            container.classList.add("hidden");
 
-      //   const res = await fetch("/user/showStock", {
-      //       method: "POST",
-      //       headers: { "Content-Type": "application/json" },
-      //       body: JSON.stringify({
-      //         instrument_key
-      //       })
-      //   });
-      //   console.log("response recieved in show stock details in dashboard 1");
+          } catch (err) {
+            console.error("Back navigation failed", err);
+          }
+        }
 
-      //   console.log("response: ", res);
-      //   const data = await res.json();
-      //   console.log("response recieved in show stock details in dashboard 2");
-
-      //   Object.values(data).forEach((stock) => {
-      //     console.log("Symbol:", stock.symbol);
-      //     console.log("LTP:", stock.last_price);
-      //     console.log("OHLC:", stock.ohlc);
-      //     console.log("Depth:", stock.depth);
-        
-
-      //   // Update stock header
-      //   document.getElementById("stockSymbol").textContent = stock.symbol;
-      //   document.querySelector(
-      //     "#stockDetailContent .bg-white p"
-      //   ).textContent = `wait`;
-      //   document.getElementById("stockPrice").textContent = stock.lastPrice;
-      //   document.getElementById("stockChange").textContent = stock.net_change;
-      //   document.getElementById("stockChange").className = stock.net_change;
-      //   });
-
-      //   // // Update AI recommendation section
-      //   // const aiSection = document.querySelector('#stockDetailContent .space-y-6 .space-y-6:first-child .bg-white:first-child');
-      //   // // const recommendation = stock.aiRecommendation;
-      //   // // const recommendationColor = recommendation.action === 'BUY' ? 'green' : recommendation.action === 'SELL' ? 'red' : 'yellow';
-
-      //   // aiSection.innerHTML = `
-      //   //     <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">XAI Recommendation</h3>
-      //   //     <div class="space-y-4">
-      //   //         <div class="flex items-center space-x-3">
-      //   //             <div class="w-3 h-3 bg-green-500 rounded-full"></div>
-      //   //             <span class="font-medium text-green-600 dark:text-green-400">buy</span>
-      //   //             <span class="text-sm text-gray-500 dark:text-gray-400">Confidence: 21%</span>
-      //   //         </div>
-      //   //         <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-      //   //             <p class="text-sm text-gray-700 dark:text-gray-300">dsdfs</p>
-      //   //         </div>
-      //   //         <div class="space-y-2">
-      //   //             <div class="flex justify-between text-sm">
-      //   //                 <span class="text-gray-600 dark:text-gray-400">Target Price:</span>
-      //   //                 <span class="font-medium text-gray-900 dark:text-white">waiy</span>
-      //   //             </div>
-      //   //             <div class="flex justify-between text-sm">
-      //   //                 <span class="text-gray-600 dark:text-gray-400">Stop Loss:</span>
-      //   //                 <span class="font-medium text-gray-900 dark:text-white">wait</span>
-      //   //             </div>
-      //   //             <div class="flex justify-between text-sm">
-      //   //                 <span class="text-gray-600 dark:text-gray-400">Time Horizon:</span>
-      //   //                 <span class="font-medium text-gray-900 dark:text-white">wait</span>
-      //   //             </div>
-      //   //         </div>
-      //   //     </div>
-      //   // `;
-
-      //   // // Update sentiment analysis section
-      //   // const sentimentSection = document.querySelector('#stockDetailContent .space-y-6 .space-y-6:last-child .bg-white:first-child');
-      //   // // const sentiment = stock.sentiment;
-      //   // // const sentimentColor = sentiment.overall === 'Bullish' ? 'green' : sentiment.overall === 'Bearish' ? 'red' : 'gray';
-
-      //   // sentimentSection.innerHTML = `
-      //   //     <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Sentiment Analysis</h3>
-      //   //     <div class="space-y-4">
-      //   //         <div class="flex items-center justify-between">
-      //   //             <span class="text-sm text-gray-600 dark:text-gray-400">Overall Sentiment</span>
-      //   //             <span class="font-medium text-green-600 dark:text-green-400">wait</span>
-      //   //         </div>
-      //   //         <div class="space-y-3">
-      //   //             <div>
-      //   //                 <div class="flex justify-between text-sm mb-1">
-      //   //                     <span class="text-gray-600 dark:text-gray-400">Positive</span>
-      //   //                     <span class="text-green-600 dark:text-green-400">wait%</span>
-      //   //                 </div>
-      //   //                 <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-      //   //                     <div class="bg-green-500 h-2 rounded-full" style="width: wait%"></div>
-      //   //                 </div>
-      //   //             </div>
-      //   //             <div>
-      //   //                 <div class="flex justify-between text-sm mb-1">
-      //   //                     <span class="text-gray-600 dark:text-gray-400">Neutral</span>
-      //   //                     <span class="text-gray-600 dark:text-gray-400">wait%</span>
-      //   //                 </div>
-      //   //                 <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-      //   //                     <div class="bg-gray-400 h-2 rounded-full" style="width: wait%"></div>
-      //   //                 </div>
-      //   //             </div>
-      //   //             <div>
-      //   //                 <div class="flex justify-between text-sm mb-1">
-      //   //                     <span class="text-gray-600 dark:text-gray-400">Negative</span>
-      //   //                     <span class="text-red-600 dark:text-red-400">wait%</span>
-      //   //                 </div>
-      //   //                 <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-      //   //                     <div class="bg-red-500 h-2 rounded-full" style="width: wait%"></div>
-      //   //                 </div>
-      //   //             </div>
-      //   //         </div>
-      //   //         <div class="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-3">
-      //   //             <p class="text-sm text-blue-700 dark:text-blue-300">wait</p>
-      //   //         </div>
-      //   //     </div>
-      //   // `;
-
-      //   // // Update key statistics section
-      //   // const statsSection = document.querySelector('#stockDetailContent .space-y-6 .space-y-6:last-child .bg-white:last-child');
-      //   // // const stats = stock.stats;
-
-      //   // statsSection.innerHTML = `
-      //   //     <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Key Statistics</h3>
-      //   //     <div class="grid grid-cols-2 gap-4">
-      //   //         <div class="space-y-3">
-      //   //             <div class="flex justify-between">
-      //   //                 <span class="text-sm text-gray-600 dark:text-gray-400">Market Cap</span>
-      //   //                 <span class="text-sm font-medium text-gray-900 dark:text-white">wait</span>
-      //   //             </div>
-      //   //             <div class="flex justify-between">
-      //   //                 <span class="text-sm text-gray-600 dark:text-gray-400">P/E Ratio</span>
-      //   //                 <span class="text-sm font-medium text-gray-900 dark:text-white">wait</span>
-      //   //             </div>
-      //   //             <div class="flex justify-between">
-      //   //                 <span class="text-sm text-gray-600 dark:text-gray-400">52W High</span>
-      //   //                 <span class="text-sm font-medium text-gray-900 dark:text-white">wait</span>
-      //   //             </div>
-      //   //         </div>
-      //   //         <div class="space-y-3">
-      //   //             <div class="flex justify-between">
-      //   //                 <span class="text-sm text-gray-600 dark:text-gray-400">Volume</span>
-      //   //                 <span class="text-sm font-medium text-gray-900 dark:text-white">wait</span>
-      //   //             </div>
-      //   //             <div class="flex justify-between">
-      //   //                 <span class="text-sm text-gray-600 dark:text-gray-400">Dividend Yield</span>
-      //   //                 <span class="text-sm font-medium text-gray-900 dark:text-white">wait</span>
-      //   //             </div>
-      //   //             <div class="flex justify-between">
-      //   //                 <span class="text-sm text-gray-600 dark:text-gray-400">52W Low</span>
-      //   //                 <span class="text-sm font-medium text-gray-900 dark:text-white">wait</span>
-      //   //             </div>
-      //   //         </div>
-      //   //     </div>
-      //   // `;
-
-      //   // Show stock detail view
-      //   document.getElementById("dashboardContent").classList.add("hidden");
-      //   document
-      //     .getElementById("stockDetailContent")
-      //     .classList.remove("hidden");
-      // }
 
       function showDashboard() {
         document.getElementById("stockDetailContent").classList.add("hidden");

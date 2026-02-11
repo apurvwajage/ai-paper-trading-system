@@ -1,6 +1,8 @@
 //app.js
 
 require("dotenv").config();
+require("./jobs/scheduler");
+
 const express = require("express");
 const path = require("path");
 const jwt = require("jsonwebtoken");
@@ -12,11 +14,16 @@ const flash = require("connect-flash");
 const { Server } = require("socket.io");
 const http = require("http");
 const upstoxSocketInstance = require("./utils/upstoxSocketInstance");
+const startEODCancellationJob = require("./jobs/cancelExpiredOrders");
+const convertPositionsToHoldings = require("./jobs/eodHoldingUpdate");
 
 const userRoutes = require("./routes/userRoutes")
 const authRoutes = require("./routes/authRoutes");
 // const adminRoutes = require("./routes/adminRoutes");
-
+const executionEngine = require("./services/orderExecutionEngine");
+(async () => {
+  await executionEngine.init();
+})();
 
 
 const app = express();
@@ -41,6 +48,10 @@ upstoxSocketInstance.on("liveFeed", (tick) => {
   }catch(err) {
     console.error(err.message);
   }
+});
+
+upstoxSocketInstance.on("liveFeed", ({ instrumentKey, lastTradedPrice }) => {
+  executionEngine.onPriceTick(instrumentKey, lastTradedPrice);
 });
 
 upstoxSocketInstance.on("marketFeed", (tick) => {
@@ -74,6 +85,12 @@ app.use(session({
 }));
 
 app.use(flash()); 
+startEODCancellationJob();
+mongoose.connection.once("open", async () => {
+  console.log("MongoDB connected");
+
+  await convertPositionsToHoldings();
+});
 
 app.use((req, res, next) => {
     res.locals.success_msg = req.flash("Success");

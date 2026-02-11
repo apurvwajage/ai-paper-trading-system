@@ -9,6 +9,9 @@ const upstoxSocketInstance = new UpstoxSocket(accessToken);
 // store LTPs in a map inside the instance
 upstoxSocketInstance.ltpData = {};  
 
+upstoxSocketInstance.marketData = {};
+
+
 // initialize protobuf & connect once
 (async () => {
     try{

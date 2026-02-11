@@ -30,6 +30,7 @@ exports.getPositionsPage = async (req, res) => {
       change = 0,
       percent_change = 0;
 
+    let merged = [];
 
     if (positions.length > 0) {
 
@@ -37,24 +38,34 @@ exports.getPositionsPage = async (req, res) => {
 
       upstox.subscribe_ltp(instrumentKeys);
 
-      const positions_ltp = await getLatestPrices(instrumentKeys, process.env.ACCESS_TOKEN);
+      const positions_ltp = await getLatestPrices(instrumentKeys, process.env.UPSTOX_ACCESS_TOKEN);
 
       // Merge by common `instrument_key`
-      const merged = positions.map(h => {
-      const latestPrice = positions_ltp[h.instrument_key] || 0; // fallback if missing
-          
-      return {
-        ...h.toObject(),   // convert mongoose doc to plain object if needed
-        latestPrice
-      };
+      merged = positions.map(h => {
+        const ltpObj = positions_ltp[h.instrument_key];
+
+        const latestPrice = Number(ltpObj?.last_price ?? 0);
+
+        return {
+          ...h.toObject(),
+          latestPrice,
+        };
       });
 
-      merged.forEach((position) => {
-        buy_price += position.price * position.quantity;
-        current_price += position.latestPrice * position.quantity;
+      merged.forEach(position => {
+        const qty = Number(position.quantity);
+        const avg = Number(position.avg_price);
+        const ltp = Number(position.latestPrice);
+
+        if (!Number.isFinite(qty) || !Number.isFinite(avg) || !Number.isFinite(ltp)) {
+          return;
+        }
+
+        buy_price += avg * qty;
+        current_price += ltp * qty;
       });
       change = current_price - buy_price;
-      percent_change = ((change) / buy_price) * 100;
+      percent_change = buy_price > 0 ? (change / buy_price) * 100 : 0;
     }
 
     const watchlists = await Watchlist.find({ user: userId });
@@ -65,7 +76,7 @@ exports.getPositionsPage = async (req, res) => {
       buy_price,
       current_price,
       percent_change,
-      positions,
+      positions: merged,
       watchlists,
       first_watchlist: watchlists[0]._id,
     });
