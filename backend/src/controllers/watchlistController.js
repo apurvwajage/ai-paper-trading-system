@@ -24,19 +24,21 @@ exports.createWatchlist = async (req, res) => {
       createdAt: -1,
     });
 
-    if (watchlists.length == 5) {
+    if (watchlists.length >= 5) {
       console.log("You cannot create more watchlists");
-      return;
+      return res.status(400).json({ msg: "Maximum of 5 watchlists allowed" });
     }
 
     const new_watchlist = new Watchlist({
       user: userId,
+      name: `Watchlist ${watchlists.length + 1}` // default name logic
     });
     await new_watchlist.save();
     console.log("Watchlist created successfully!!");
-    return;
+    return res.status(201).json({ msg: "Watchlist created", watchlist: new_watchlist });
   } catch (err) {
     console.log(err.message);
+    return res.status(500).json({ msg: "Server error" });
   }
 };
 
@@ -44,19 +46,26 @@ exports.createWatchlist = async (req, res) => {
 //Function for rendering watchlist
 exports.renderWatchlist = async (req, res) => {
   try {
-    const watchlist = await Watchlist.findById(req.params.id,);
+    const watchlist = await Watchlist.findById(req.params.id);
 
-    const instrument_key = watchlist.stocks.map(w => w.instrument_key);
+    if (!watchlist) return res.status(404).json({ msg: "Watchlist not found" });
 
-    upstox.subscribe_ltp(instrument_key);
+    const instrument_keys = watchlist.stocks.map(w => w.instrument_key);
 
-    const watchlist_ltp = await getLatestPrices(instrument_key, process.env.UPSTOX_ACCESS_TOKEN);
+    if (instrument_keys.length > 0) {
+      upstox.subscribe_ltp(instrument_keys);
+    }
 
+    const watchlist_ltp = instrument_keys.length > 0 ? await getLatestPrices(instrument_keys, process.env.UPSTOX_ACCESS_TOKEN) : {};
 
-
-    res.json(watchlist_ltp);
+    res.json({
+      watchlist: watchlist,
+      stocks: watchlist.stocks,
+      prices: watchlist_ltp
+    });
   } catch (err) {
     console.log(err.message);
+    res.status(500).json({ msg: "Server Error" });
   }
 };
 

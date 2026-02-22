@@ -2,10 +2,10 @@ const axios = require("axios");
 
 
 exports.getLatestPrices = async (instrumentKeys, accessToken) => {
-    if (instrumentKeys.length > 0){
-      try {
+  if (instrumentKeys.length > 0) {
+    try {
       // Join keys with comma
-      console.log("here is the probem!!! in latest Prices")
+      // console.log("here is the probem!!! in latest Prices")
       console.log("Instrument keys are: ", instrumentKeys);
       const keysParam = instrumentKeys.map(k => encodeURIComponent(k)).join(",");
 
@@ -19,19 +19,29 @@ exports.getLatestPrices = async (instrumentKeys, accessToken) => {
       });
 
       // Response format: { data: { "NSE_EQ|INE814H01011": { last_traded_price: 125.5 }, ... } }
-      // console.log("We are fetching ltp prices: ");
-      // console.log(response.data.data);
+      console.log("We are fetching ltp prices: ");
+      console.log(response.data.data);
       const prices = {};
-      for (const [instrument_key, value] of Object.entries(response.data.data)) {
-      prices[instrument_key] = {
-        last_price: value.last_price ?? value.last_traded_price,
-        instrument_key
-      };
-    }
+      for (const [key, value] of Object.entries(response.data.data)) {
+        if (value && value.instrument_token) {
+          const ltp = value.last_price ?? value.last_traded_price ?? value.cp;
+          const cp = value.cp ?? ltp;
+          const change = ltp - cp;
+          const changePercent = cp > 0 ? (change / cp) * 100 : 0;
+
+          prices[value.instrument_token] = {
+            last_price: ltp,
+            close_price: cp,
+            change: change,
+            change_percent: changePercent,
+            instrument_key: value.instrument_token
+          };
+        }
+      }
 
       return prices;
     } catch (error) {
-      
+
       console.error("Error fetching latest prices:", error.response?.data || error.message);
       console.log("instruments wanting to fetch: ", instrumentKeys);
       throw error;
@@ -65,7 +75,7 @@ exports.getFullMarket = async (instrument_keys, accessToken) => {
     //   .then((response) => {
     //     console.log(JSON.stringify(response.data, null, 2));
     //     console.log("response received: ", response.data);
-    
+
     //     let market_data = {};
 
     //     for (const[key,value] of Object.entries(response.data.data)) {
@@ -103,7 +113,7 @@ exports.getFullMarket = async (instrument_keys, accessToken) => {
       },
     });
     console.log("response received: ", response.data);
-    
+
     let market_data = {};
 
     for (const [key, value] of Object.entries(response.data.data)) {
@@ -128,8 +138,8 @@ exports.getFullMarket = async (instrument_keys, accessToken) => {
     return market_data;
 
   }
-  catch(err) {
-    console.log("Error in getFullMarket function: ",err.message);
+  catch (err) {
+    console.log("Error in getFullMarket function: ", err.message);
   }
 }
 

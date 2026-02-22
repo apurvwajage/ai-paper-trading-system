@@ -57,7 +57,7 @@ exports.getDashboard = async (req, res) => {
 
 
     if (holdings.length > 0) {
-      const instrumentKeysHoldings = holdings.map(data =>data.instrument_key);
+      const instrumentKeysHoldings = holdings.map(data => data.instrument_key);
 
       upstox.subscribe_ltp(instrumentKeysHoldings);
 
@@ -65,7 +65,7 @@ exports.getDashboard = async (req, res) => {
 
       // Merge by common `instrument_key`
       const merged = holdings.map(h => {
-        const latestPrice = holdings_ltp[h.instrument_key] || 0; // fallback if missing
+        const latestPrice = holdings_ltp[h.instrument_key]?.last_price || h.avg_price || 0; // fallback if missing
         return {
           ...h.toObject(),   // convert mongoose doc to plain object if needed
           latestPrice
@@ -96,7 +96,7 @@ exports.getDashboard = async (req, res) => {
 
     if (positions.length > 0) {
 
-      const instrumentKeysPositions = positions.map(data =>data.instrument_key);
+      const instrumentKeysPositions = positions.map(data => data.instrument_key);
 
       upstox.subscribe_ltp(instrumentKeysPositions);
 
@@ -104,7 +104,7 @@ exports.getDashboard = async (req, res) => {
 
       // Merge by common `instrument_key`
       const merged = positions.map(p => {
-        const latestPrice = positions_ltp[p.instrument_key] || 0; // fallback if missing
+        const latestPrice = positions_ltp[p.instrument_key]?.last_price || p.avg_price || 0; // fallback if missing
         return {
           ...p.toObject(),   // convert mongoose doc to plain object if needed
           latestPrice
@@ -129,11 +129,11 @@ exports.getDashboard = async (req, res) => {
 
 
     //Add the change and percent we have created for smoother changes
-    res.render("user/dashboard", {
+    res.status(200).json({
       funds: user.balance,
       user: user.name,
       watchlists: watchlists,
-      first_watchlist: watchlists[0]._id,
+      first_watchlist: watchlists.length > 0 ? watchlists[0]._id : null,
       current_price_holding: current_price_holding,
       percent_change_holding: percent_change_holding,
       buy_price_holding: buy_price_holding,

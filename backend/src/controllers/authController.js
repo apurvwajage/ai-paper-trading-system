@@ -15,7 +15,7 @@ require("dotenv").config();
 exports.callback = async (req, res) => {
     const { code } = req.query;
 
-    try{
+    try {
         const response = await axios.post("https://api.upstox.com/v2/login/authorization/token", {
             code,
             client_id: process.env.UPSTOX_API_KEY,
@@ -29,7 +29,7 @@ exports.callback = async (req, res) => {
         req.session.access_token = access_token;
 
         res.send(`Access Token recieved: ${access_token}`);
-    }catch(err){
+    } catch (err) {
         console.error("Error exchanging code: ", err.response?.data || err.message);
         res.status(500).send("Token exchange failed");
     }
@@ -42,14 +42,12 @@ exports.callback = async (req, res) => {
 // }
 
 exports.register = async (req, res) => {
-    const {name, email, password, phone} = req.body;
-    try{
+    const { name, email, password, phone } = req.body;
+    try {
         //First check if user is existing or not.
-        const existingUser = await User.findOne({email});
-        if(existingUser){
-            console.log("User already registered")
-
-            return res.redirect("/login");
+        const existingUser = await User.findOne({ email });
+        if (existingUser) {
+            return res.status(400).json({ success: false, message: "User already registered" });
         }
 
         //If not registered start account creation.
@@ -67,37 +65,35 @@ exports.register = async (req, res) => {
             user: user._id,
         })
         await watchlist.save();
-        console.log("User registered successfully!!")
-        return res.redirect("/login");
-    } catch(err){
-        if(err.code === 11000 && err.keyPattern?.email){
-            req.flash("error", " Email already registered. Please login.");
-            return res.redirect("/register");
+        return res.status(201).json({ success: true, message: "User registered successfully!!" });
+    } catch (err) {
+        if (err.code === 11000 && err.keyPattern?.email) {
+            return res.status(400).json({ success: false, message: "Email already registered. Please login." });
         }
-        res.status(500).send("Error while registering: " + err.message);
+        res.status(500).json({ success: false, message: "Error while registering: " + err.message });
     }
 };
 
 exports.login = async (req, res) => {
-    const {email, password} = req.body;
+    const { email, password } = req.body;
 
-    const user = await User.findOne({email});
-    if(!user) return res.send("User not found");
+    const user = await User.findOne({ email });
+    if (!user) return res.status(404).json({ success: false, message: "User not found" });
 
     const match = await bcrypt.compare(password, user.password);
-    if(!match) return res.send("Incorrect password");
+    if (!match) return res.status(401).json({ success: false, message: "Incorrect password" });
 
     const token = jwt.sign(
-        {userId: user._id},
+        { userId: user._id },
         process.env.JWT_SECRET
     );
 
-    res.cookie("token", token, {httpOnly: true});
+    res.cookie("token", token, { httpOnly: true });
     return upstoxAuth(req, res);
 }
 
 async function upstoxAuth(req, res) {
-    try{
+    try {
         // Load tokens from .env
         let ACCESS_TOKEN = process.env.UPSTOX_ACCESS_TOKEN || null;
         let REFRESH_TOKEN = process.env.UPSTOX_REFRESH_TOKEN || null;
@@ -109,13 +105,16 @@ async function upstoxAuth(req, res) {
         const REDIRECT_URI = process.env.UPSTOX_REDIRECT_URI;
 
         if (ACCESS_TOKEN) {
-            return res.redirect("/dashboard");
+            return res.status(200).json({ success: true, redirectUrl: null });
         }
 
         const loginUrl = `https://api.upstox.com/v2/login/authorization/dialog?client_id=${CLIENT_ID}&response_type=code&redirect_uri=${REDIRECT_URI}`;
-        res.redirect(loginUrl);
-    }catch(err){
+        return res.status(200).json({ success: true, redirectUrl: loginUrl });
+    } catch (err) {
         console.log(err.message);
+        if (!res.headersSent) {
+            res.status(500).json({ success: false, message: err.message });
+        }
     }
-    
+
 }

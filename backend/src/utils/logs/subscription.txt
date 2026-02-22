@@ -1,0 +1,30 @@
+{
+  "NSE_EQ|INE276G01015": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE382Z01011": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE814H01029": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_EQ|INE045601023": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_INDEX|Nifty 50": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "BSE_INDEX|SENSEX": {
+    "ltp": 1,
+    "full_market": 0
+  },
+  "NSE_INDEX|Nifty Bank": {
+    "ltp": 1,
+    "full_market": 0
+  }
+}

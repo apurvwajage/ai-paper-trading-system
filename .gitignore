@@ -43,3 +43,9 @@ Thumbs.db
 dist/
 build/
 .cache/
+
+# Root and Frontend
+node_modules/
+.env
+dist/
+
