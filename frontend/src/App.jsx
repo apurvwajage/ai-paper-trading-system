@@ -14,6 +14,8 @@ import Holdings from './pages/Holdings';
 import Positions from './pages/Positions';
 import Funds from './pages/Funds';
 import TradeJournal from './pages/TradeJournal';
+import TradeJournalDetail from './pages/TradeJournalDetail';
+import StockDetail from './pages/StockDetail';
 
 function App() {
   return (
@@ -35,6 +37,8 @@ function App() {
                 <Route path="/positions" element={<Positions />} />
                 <Route path="/funds" element={<Funds />} />
                 <Route path="/trade-journal" element={<TradeJournal />} />
+                <Route path="/trade-journal/:id" element={<TradeJournalDetail />} />
+                <Route path="/stock/:instrument_key" element={<StockDetail />} />
               </Route>
             </Route>
           </Routes>

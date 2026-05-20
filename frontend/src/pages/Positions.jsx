@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSocket } from '../context/SocketContext';
+import OrderModal from '../components/OrderModal';
 
 export default function Positions() {
     const { livePrices, subscribeToStock } = useSocket();
@@ -9,6 +10,20 @@ export default function Positions() {
     });
     const [loading, setLoading] = useState(true);
     const [filter, setFilter] = useState('Net');
+    const [modalOpen, setModalOpen] = useState(false);
+    const [modalSide, setModalSide] = useState("BUY");
+    const [selectedStock, setSelectedStock] = useState(null);
+
+    const openOrderModal = (pos, side) => {
+        const latestPrice = livePrices[pos.instrument_key] || pos.latestPrice || pos.avg_price;
+        setSelectedStock({
+            symbol: pos.symbol,
+            instrument_key: pos.instrument_key,
+            ltp: latestPrice
+        });
+        setModalSide(side);
+        setModalOpen(true);
+    };
 
     const fetchPositions = async () => {
         try {
@@ -60,10 +75,6 @@ export default function Positions() {
     const positions = data.positions || [];
     const funds = data.summary?.funds || 0;
 
-    // Calculate real-time totals using live prices
-    let current_price = 0;
-    let buy_price = 0;
-
     useEffect(() => {
         if (positions.length > 0) {
             positions.forEach(p => {
@@ -72,15 +83,22 @@ export default function Positions() {
         }
     }, [positions, subscribeToStock]);
 
-    positions.forEach(p => {
-        buy_price += p.avg_price * p.quantity;
-        const ltp = livePrices[p.instrument_key] || p.latestPrice || p.avg_price;
-        current_price += ltp * p.quantity;
-    });
+    const { buy_price, current_price, total_pl, percent_change, available_margin } = useMemo(() => {
+        let bp = 0;
+        let cp = 0;
 
-    const total_pl = current_price - buy_price;
-    const percent_change = buy_price > 0 ? (total_pl / buy_price) * 100 : 0;
-    const available_margin = funds - buy_price;
+        positions.forEach(p => {
+            bp += p.avg_price * p.quantity;
+            const ltp = livePrices[p.instrument_key] || p.latestPrice || p.avg_price;
+            cp += ltp * p.quantity;
+        });
+
+        const tpl = cp - bp;
+        const pc = bp > 0 ? (tpl / bp) * 100 : 0;
+        const am = funds - bp;
+
+        return { buy_price: bp, current_price: cp, total_pl: tpl, percent_change: pc, available_margin: am };
+    }, [positions, livePrices, funds]);
 
     return (
         <div className="p-6">
@@ -180,10 +198,12 @@ export default function Positions() {
                                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
                                                 ₹{value.toFixed(2)}
                                             </td>
-                                            <td className="px-6 py-4 whitespace-nowrap text-sm">
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                                <button onClick={() => openOrderModal(pos, "BUY")} className="bg-green-100 text-green-700 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-900/50 px-3 py-1 rounded">Buy</button>
+                                                <button onClick={() => openOrderModal(pos, "SELL")} className="bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900/30 dark:hover:bg-red-900/50 px-3 py-1 rounded">Sell</button>
                                                 <button
                                                     onClick={() => handleExitPosition(pos)}
-                                                    className="bg-red-100 text-red-600 hover:bg-red-200 dark:bg-red-900/30 dark:hover:bg-red-900/50 px-3 py-1 rounded"
+                                                    className="bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 px-3 py-1 rounded"
                                                 >
                                                     Exit
                                                 </button>
@@ -200,6 +220,15 @@ export default function Positions() {
                     </table>
                 </div>
             </div>
+
+            {modalOpen && selectedStock && (
+                <OrderModal
+                    isOpen={modalOpen}
+                    onClose={() => setModalOpen(false)}
+                    stock={selectedStock}
+                    initialSide={modalSide}
+                />
+            )}
         </div>
     );
 }

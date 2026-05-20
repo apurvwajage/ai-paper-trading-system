@@ -24,7 +24,7 @@ function startEODCancellationJob() {
 
         const result = await Order.updateMany(
           {
-            status: "PENDING",
+            status: "OPEN",
             createdAt: { $lt: startOfTodayUTC }
           },
           {

@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useSocket } from '../context/SocketContext';
+import OrderModal from '../components/OrderModal';
 
 export default function Holdings() {
     const { livePrices, subscribeToStock } = useSocket();
@@ -8,6 +9,20 @@ export default function Holdings() {
         summary: { buy_price: 0, current_price: 0, percent_change: 0 }
     });
     const [loading, setLoading] = useState(true);
+    const [modalOpen, setModalOpen] = useState(false);
+    const [modalSide, setModalSide] = useState("BUY");
+    const [selectedStock, setSelectedStock] = useState(null);
+
+    const openOrderModal = (holding, side) => {
+        const ltp = livePrices[holding.instrument_key] || holding.latestPrice || holding.avg_price;
+        setSelectedStock({
+            symbol: holding.symbol,
+            instrument_key: holding.instrument_key,
+            ltp: ltp
+        });
+        setModalSide(side);
+        setModalOpen(true);
+    };
 
     useEffect(() => {
         const fetchHoldings = async () => {
@@ -28,10 +43,6 @@ export default function Holdings() {
 
     const holdings = data.holdings || [];
 
-    // Calculate real-time totals using live prices
-    let current_price = 0;
-    let buy_price = 0;
-
     // As items load, request WebSocket subscription
     useEffect(() => {
         if (holdings.length > 0) {
@@ -41,14 +52,19 @@ export default function Holdings() {
         }
     }, [holdings, subscribeToStock]);
 
-    holdings.forEach(h => {
-        buy_price += h.avg_price * h.quantity;
-        const ltp = livePrices[h.instrument_key] || h.latestPrice;
-        current_price += ltp * h.quantity;
-    });
-
-    const total_pl = current_price - buy_price;
-    const percent_change = buy_price > 0 ? (total_pl / buy_price) * 100 : 0;
+    // Calculate real-time totals using useMemo
+    const { buy_price, current_price, total_pl, percent_change } = useMemo(() => {
+        let bp = 0;
+        let cp = 0;
+        holdings.forEach(h => {
+            bp += h.avg_price * h.quantity;
+            const ltp = livePrices[h.instrument_key] || h.latestPrice || h.avg_price;
+            cp += ltp * h.quantity;
+        });
+        const tpl = cp - bp;
+        const pc = bp > 0 ? (tpl / bp) * 100 : 0;
+        return { buy_price: bp, current_price: cp, total_pl: tpl, percent_change: pc };
+    }, [holdings, livePrices]);
 
     // Day's P&L is mocked in EJS as +3,245
     const day_pl = 3245;
@@ -104,6 +120,7 @@ export default function Holdings() {
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Current Value</th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">P&L</th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Net Chg</th>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Action</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
@@ -141,18 +158,31 @@ export default function Holdings() {
                                             <td className={`px-6 py-4 whitespace-nowrap text-sm font-medium ${itemNetChg >= 0 ? 'text-green-500' : 'text-red-500'}`}>
                                                 {itemNetChg >= 0 ? '+' : ''}{itemNetChg.toFixed(2)}%
                                             </td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
+                                                <button onClick={() => openOrderModal(holding, "BUY")} className="bg-green-100 text-green-700 hover:bg-green-200 dark:bg-green-900/30 dark:hover:bg-green-900/50 px-3 py-1 rounded">Buy</button>
+                                                <button onClick={() => openOrderModal(holding, "SELL")} className="bg-red-100 text-red-700 hover:bg-red-200 dark:bg-red-900/30 dark:hover:bg-red-900/50 px-3 py-1 rounded">Sell</button>
+                                            </td>
                                         </tr>
                                     );
                                 })
                             ) : (
                                 <tr>
-                                    <td colSpan="7" className="px-6 py-8 text-center text-gray-500 dark:text-gray-400">No holdings found</td>
+                                    <td colSpan="8" className="px-6 py-8 text-center text-gray-500 dark:text-gray-400">No holdings found</td>
                                 </tr>
                             )}
                         </tbody>
                     </table>
                 </div>
             </div>
+
+            {modalOpen && selectedStock && (
+                <OrderModal
+                    isOpen={modalOpen}
+                    onClose={() => setModalOpen(false)}
+                    stock={selectedStock}
+                    initialSide={modalSide}
+                />
+            )}
         </div>
     );
 }

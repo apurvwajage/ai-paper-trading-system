@@ -5,6 +5,9 @@ This repository has been newly restructured into a separate **frontend** and **b
 ## Project Structure Overview
 - `/frontend`: Vite + React + TailwindCSS application for the client interface.
 - `/backend`: Express.js + MongoDB backend that interacts with the Upstox API.
+- `/xai_service`: Explainable AI (XAI) engine powered by Python for analyzing trades.
+- `/sentiment_service`: Python-based Sentiment analysis service for processing market news.
+- `/docs`: Project technical documentation, roadmaps and integration summaries.
 - `/legacy`: Deprecated EJS templates and legacy static assets.
 
 ## Recent Changes: React Authentication Migration

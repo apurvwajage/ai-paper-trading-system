@@ -1,7 +1,18 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export default function TradeJournal() {
+    const navigate = useNavigate();
     const [trades, setTrades] = useState([]);
+    const [summary, setSummary] = useState({
+        totalTradesThisMonth: 0,
+        winRate: "0%",
+        winLossRatio: "0 wins / 0 losses",
+        avgPnL: 0,
+        avgReturn: "0%",
+        xaiScore: "-",
+        xaiScoreLabel: "Calculating..."
+    });
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -12,14 +23,11 @@ export default function TradeJournal() {
                 if (res.ok) {
                     const json = await res.json();
                     setTrades(json.trades || []);
+                    if (json.summary) setSummary(json.summary);
                 } else {
                     // Provide some fallback mock data for visually matching EJS
                     setTrades([
-                        { id: 1, date: 'Jan 15, 2026', symbol: 'RELIANCE', action: 'BUY → SELL', quantity: 50, price: '₹2,420 → ₹2,456', pnl: 1800, analysis: 'Good Trade', aiScoreClass: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' },
-                        { id: 2, date: 'Jan 14, 2026', symbol: 'TCS', action: 'BUY → SELL', quantity: 25, price: '₹3,280 → ₹3,234', pnl: -1150, analysis: 'Poor Timing', aiScoreClass: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' },
-                        { id: 3, date: 'Jan 13, 2026', symbol: 'INFY', action: 'BUY → SELL', quantity: 75, price: '₹1,555 → ₹1,567', pnl: 900, analysis: 'Risky Entry', aiScoreClass: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200' },
-                        { id: 4, date: 'Jan 12, 2026', symbol: 'HDFC BANK', action: 'BUY → SELL', quantity: 40, price: '₹1,670 → ₹1,679', pnl: 360, analysis: 'Excellent', aiScoreClass: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' },
-                        { id: 5, date: 'Jan 11, 2026', symbol: 'ITC', action: 'BUY → SELL', quantity: 200, price: '₹459 → ₹456', pnl: -600, analysis: 'Bad Entry', aiScoreClass: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200' }
+                        { id: 1, date: 'Jan 15, 2026', symbol: 'RELIANCE', action: 'BUY → SELL', quantity: 50, price: '₹2,420 → ₹2,456', pnl: 1800, analysis: 'EXCELLENT', aiScoreClass: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' },
                     ]);
                 }
             } catch (err) {
@@ -31,13 +39,7 @@ export default function TradeJournal() {
         fetchTrades();
     }, []);
 
-    const totalTradesThisMonth = 47;
-    const winRate = "68.1%";
-    const winLossRatio = "32 wins / 15 losses";
-    const avgPnL = 1247;
-    const avgReturn = "+2.3% avg return";
-    const xaiScore = "B+";
-    const xaiScoreLabel = "Good performance";
+    const { totalTradesThisMonth, winRate, winLossRatio, avgPnL, avgReturn, xaiScore, xaiScoreLabel } = summary;
 
     return (
         <div className="p-6">
@@ -96,7 +98,7 @@ export default function TradeJournal() {
                                 </tr>
                             ) : trades.length > 0 ? (
                                 trades.map((trade) => (
-                                    <tr key={trade.id || Math.random()} className="hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+                                    <tr key={trade.id || Math.random()} className="hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer transition-colors" onClick={() => navigate(`/trade-journal/${trade.id}`)}>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{trade.date}</td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">{trade.symbol}</td>
                                         <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">{trade.action}</td>

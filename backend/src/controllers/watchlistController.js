@@ -105,33 +105,53 @@ exports.addStock = async (req, res) => {
   }
 };
 
-//Under Construction
-// Function to add stock to a watchlist
+// Function to remove stock from a watchlist
 exports.removeStock = async (req, res) => {
   try {
-    console.log("inside the remove stock function");
     const token = req.cookies.token;
     if (!token) return res.status(401).json({ msg: "Unauthorized" });
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const userId = decoded.userId;
-    console.log("inside the remove stock function 2222");
+
     const watchlist = await Watchlist.findOneAndUpdate(
       { _id: req.params.watchlist },
       { $pull: { stocks: { symbol: req.params.symbol } } },
       { new: true }
     );
-    console.log("inside the remove stock function 33333");
+
     if (!watchlist) return res.status(404).json({ msg: "Watchlist not found" });
 
     if (watchlist.user.toString() !== userId) {
-      return res
-        .status(403)
-        .json({ msg: "Not allowed to modify this watchlist" });
+      return res.status(403).json({ msg: "Not allowed to modify this watchlist" });
     }
-    console.log("inside the remove stock function 4444");
 
     return res.status(200).json({ msg: "Stock deleted", watchlist });
+  } catch (err) {
+    console.log(err.message);
+    return res.status(500).json({ msg: "Server error" });
+  }
+};
+
+// Function to delete an entire watchlist
+exports.deleteWatchlist = async (req, res) => {
+  try {
+    const token = req.cookies.token;
+    if (!token) return res.status(401).json({ msg: "Unauthorized" });
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.userId;
+
+    // Check if user owns it
+    const watchlist = await Watchlist.findById(req.params.id);
+    if (!watchlist) return res.status(404).json({ msg: "Watchlist not found" });
+
+    if (watchlist.user.toString() !== userId) {
+      return res.status(403).json({ msg: "Forbidden" });
+    }
+
+    await Watchlist.findByIdAndDelete(req.params.id);
+    return res.status(200).json({ msg: "Watchlist deleted successfully" });
   } catch (err) {
     console.log(err.message);
     return res.status(500).json({ msg: "Server error" });

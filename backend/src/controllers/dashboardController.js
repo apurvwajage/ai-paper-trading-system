@@ -61,11 +61,12 @@ exports.getDashboard = async (req, res) => {
 
       upstox.subscribe_ltp(instrumentKeysHoldings);
 
-      const holdings_ltp = await getLatestPrices(instrumentKeysHoldings, process.env.ACCESS_TOKEN);
+      const holdings_ltp = await getLatestPrices(instrumentKeysHoldings, process.env.UPSTOX_ACCESS_TOKEN);
 
       // Merge by common `instrument_key`
       const merged = holdings.map(h => {
-        const latestPrice = holdings_ltp[h.instrument_key]?.last_price || h.avg_price || 0; // fallback if missing
+        const latestPriceObj = holdings_ltp[h.instrument_key];
+        const latestPrice = latestPriceObj?.last_price || h.avg_price || 0; // fallback if missing
         return {
           ...h.toObject(),   // convert mongoose doc to plain object if needed
           latestPrice
@@ -104,7 +105,8 @@ exports.getDashboard = async (req, res) => {
 
       // Merge by common `instrument_key`
       const merged = positions.map(p => {
-        const latestPrice = positions_ltp[p.instrument_key]?.last_price || p.avg_price || 0; // fallback if missing
+        const latestPriceObj = positions_ltp[p.instrument_key];
+        const latestPrice = latestPriceObj?.last_price || p.avg_price || 0; // fallback if missing
         return {
           ...p.toObject(),   // convert mongoose doc to plain object if needed
           latestPrice

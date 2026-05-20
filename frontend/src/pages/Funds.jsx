@@ -88,17 +88,23 @@ export default function Funds() {
 
                 <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                     <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Used Margin</div>
-                    <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">₹--</div>
+                    <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">
+                        ₹0
+                    </div>
                 </div>
 
                 <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                     <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Available Margin</div>
-                    <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">₹--</div>
+                    <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">
+                        ₹{availableCash.toLocaleString()}
+                    </div>
                 </div>
 
                 <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                     <div className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide">Opening Balance</div>
-                    <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">₹--</div>
+                    <div className="text-lg font-semibold text-gray-900 dark:text-white mt-1">
+                        ₹{availableCash.toLocaleString()}
+                    </div>
                 </div>
             </div>
 

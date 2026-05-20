@@ -74,12 +74,35 @@ exports.placeOrder = async (req, res) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const userId = decoded.userId;
 
-    const {symbol, instrument_key, quantity, side, order_type, limit_price } = req.body;
+    const { symbol, instrument_key, quantity, side, order_type, limit_price } = req.body;
 
     // Basic validation
     if (!instrument_key || !quantity || !side || !order_type) {
       return res.status(400).json({ msg: "Missing required fields" });
     }
+
+    // --- Market Hours Validation (IST) ---
+    const now = new Date();
+    const istOffset = 5.5 * 60 * 60 * 1000;
+    const istNow = new Date(now.getTime() + istOffset);
+
+    const dayOfWeek = istNow.getUTCDay(); // 0(Sun) - 6(Sat) in UTC which matches IST day mostly if daytime
+    const hours = istNow.getUTCHours();
+    const minutes = istNow.getUTCMinutes();
+
+    // Check if Mon-Fri
+    if (dayOfWeek === 0 || dayOfWeek === 6) {
+      return res.status(400).json({ msg: "Market is closed on weekends." });
+    }
+
+    const timeInMinutes = hours * 60 + minutes;
+    const marketOpen = 9 * 60 + 15; // 09:15 AM
+    const marketClose = 15 * 60 + 30; // 03:30 PM
+
+    if (timeInMinutes < marketOpen || timeInMinutes >= marketClose) {
+      return res.status(400).json({ msg: "Market is closed. Trading hours are 09:15 AM to 03:30 PM (IST)." });
+    }
+    // ------------------------------------
 
     const order = await Order.create({
       user: userId,
@@ -164,10 +187,10 @@ exports.getOrderPage = async (req, res) => {
 
     const watchlists = await Watchlist.find({ user: userId });
 
-    
+
     upstox.subscribe_ltp(["NSE_INDEX|Nifty Bank", "NSE_INDEX|Nifty 50", "BSE_INDEX|SENSEX"]);
 
-    
+
 
     res.render("user/orders", {
       name: user.name,

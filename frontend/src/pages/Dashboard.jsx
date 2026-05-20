@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useSocket } from '../context/SocketContext';
 
 export default function Dashboard() {
@@ -58,47 +58,57 @@ export default function Dashboard() {
         }
     }, [holdings, positions, subscribeToStock]);
 
-    if (loading) {
-        return <div className="p-6 text-gray-500">Loading dashboard data...</div>;
-    }
+    // Dynamic Calculations using useMemo
+    const { eqBuy, eqValue, posBuy, posValue, totalBuy, totalPL, eqChange, eqPercent, posChange, posPercent, totalPLPercent } = useMemo(() => {
+        let eqB = 0;
+        let eqV = 0;
 
-    // Dynamic Calculations using livePrices
-    let eqBuy = 0;
-    let eqValue = 0;
+        holdings.forEach(h => {
+            const qty = h.quantity || 0;
+            const avg = h.avg_price || 0;
+            const ltp = livePrices[h.instrument_key] || h.latestPrice || avg;
 
-    holdings.forEach(h => {
-        const qty = h.quantity || 0;
-        const avg = h.avg_price || 0;
-        const ltp = livePrices[h.instrument_key] || h.latestPrice || avg;
+            eqB += avg * qty;
+            eqV += ltp * qty;
+        });
 
-        eqBuy += avg * qty;
-        eqValue += ltp * qty;
-    });
+        let posB = 0;
+        let posV = 0;
 
-    let posBuy = 0;
-    let posValue = 0;
+        positions.forEach(p => {
+            const qty = p.quantity || 0;
+            const avg = p.avg_price || 0;
+            const ltp = livePrices[p.instrument_key] || p.latestPrice || avg;
 
-    positions.forEach(p => {
-        const qty = p.quantity || 0;
-        const avg = p.avg_price || 0;
-        const ltp = livePrices[p.instrument_key] || p.latestPrice || avg;
+            posB += avg * qty;
+            posV += ltp * qty;
+        });
 
-        posBuy += avg * qty;
-        posValue += ltp * qty;
-    });
+        const eChange = eqV - eqB;
+        const ePercent = eqB > 0 ? (eChange / eqB) * 100 : 0;
 
-    const eqChange = eqValue - eqBuy;
-    const eqPercent = eqBuy > 0 ? (eqChange / eqBuy) * 100 : 0;
+        const pChange = posV - posB;
+        const pPercent = posB > 0 ? (pChange / posB) * 100 : 0;
 
-    const posChange = posValue - posBuy;
-    const posPercent = posBuy > 0 ? (posChange / posBuy) * 100 : 0;
+        const tBuy = eqB + posB;
+        const tPL = eChange + pChange;
+        const tPLPercent = tBuy > 0 ? (tPL / tBuy) * 100 : 0;
 
-    const totalBuy = eqBuy + posBuy;
-    const totalPL = eqChange + posChange;
-    const totalPLPercent = totalBuy > 0 ? (totalPL / totalBuy) * 100 : 0;
+        return {
+            eqBuy: eqB, eqValue: eqV, posBuy: posB, posValue: posV,
+            totalBuy: tBuy, totalPL: tPL,
+            eqChange: eChange, eqPercent: ePercent,
+            posChange: pChange, posPercent: pPercent,
+            totalPLPercent: tPLPercent
+        };
+    }, [holdings, positions, livePrices]);
 
     const funds = dashData?.funds ?? 0;
     const availableMargin = funds - posBuy;
+
+    if (loading) {
+        return <div className="p-6 text-gray-500">Loading dashboard data...</div>;
+    }
 
     return (
         <div className="p-6">
@@ -109,10 +119,10 @@ export default function Dashboard() {
                         Equity
                     </div>
                     <div className="text-2xl font-bold text-gray-900 dark:text-white mt-2">
-                        ₹{eqValue.toFixed(2)}
+                        ₹{Number(eqValue || 0).toFixed(2)}
                     </div>
                     <div className={`text-sm mt-1 font-medium ${eqChange >= 0 ? 'text-green-500' : 'text-red-500'}`}>
-                        {eqChange >= 0 ? '+' : ''}{eqChange.toFixed(2)} ({eqPercent.toFixed(2)}%)
+                        {eqChange >= 0 ? '+' : ''}{Number(eqChange || 0).toFixed(2)} ({Number(eqPercent || 0).toFixed(2)}%)
                     </div>
                 </div>
 
@@ -121,10 +131,10 @@ export default function Dashboard() {
                         Positions
                     </div>
                     <div className="text-2xl font-bold text-gray-900 dark:text-white mt-2">
-                        ₹{posValue.toFixed(2)}
+                        ₹{Number(posValue || 0).toFixed(2)}
                     </div>
                     <div className={`text-sm mt-1 font-medium ${posChange >= 0 ? 'text-green-500' : 'text-red-500'}`}>
-                        {posChange >= 0 ? '+' : ''}{posChange.toFixed(2)} ({posPercent.toFixed(2)}%)
+                        {posChange >= 0 ? '+' : ''}{Number(posChange || 0).toFixed(2)} ({Number(posPercent || 0).toFixed(2)}%)
                     </div>
                 </div>
 
@@ -133,10 +143,10 @@ export default function Dashboard() {
                         Total P&L
                     </div>
                     <div className={`text-2xl font-bold mt-2 ${totalPL >= 0 ? 'text-green-500' : 'text-red-500'}`}>
-                        {totalPL >= 0 ? '+' : ''}₹{totalPL.toFixed(2)}
+                        {totalPL >= 0 ? '+' : ''}₹{Number(totalPL || 0).toFixed(2)}
                     </div>
                     <div className={`text-sm mt-1 font-medium ${totalPLPercent >= 0 ? 'text-green-500' : 'text-red-500'}`}>
-                        {totalPLPercent.toFixed(2)}%
+                        {Number(totalPLPercent || 0).toFixed(2)}%
                     </div>
                 </div>
 
@@ -173,7 +183,7 @@ export default function Dashboard() {
                             return (
                                 <div key={i} className={`${spanClass} ${bgClass} rounded flex flex-col items-center justify-center text-white text-xs font-medium hover:opacity-80 transition-opacity`}>
                                     <div className="text-center px-1 truncate w-full">
-                                        <div className="truncate font-bold">{h.trading_symbol || h.instrument_key.split('|')[1]}</div>
+                                        <div className="truncate font-bold">{h.symbol || h.instrument_key.split('|')[1]}</div>
                                         <div className="text-[10px] sm:text-xs">₹{value.toFixed(2)}</div>
                                     </div>
                                 </div>
@@ -227,7 +237,7 @@ export default function Dashboard() {
                                                         <div className="bg-green-500 h-full rounded-full" style={{ width: `${width}%` }}></div>
                                                     </div>
                                                     <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 ml-3 w-16 truncate text-right">
-                                                        {h.trading_symbol || h.instrument_key.split('|')[1]}
+                                                        {h.symbol || h.instrument_key.split('|')[1]}
                                                     </span>
                                                 </div>
                                             )
@@ -255,7 +265,7 @@ export default function Dashboard() {
                                                             <div className="bg-red-500 h-full rounded-full" style={{ width: `${width}%` }}></div>
                                                         </div>
                                                         <span className="text-xs font-semibold text-gray-700 dark:text-gray-300 ml-3 w-16 truncate text-right">
-                                                            {h.trading_symbol || h.instrument_key.split('|')[1]}
+                                                            {h.symbol || h.instrument_key.split('|')[1]}
                                                         </span>
                                                     </div>
                                                 )

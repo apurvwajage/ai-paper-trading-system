@@ -29,6 +29,8 @@ exports.getLatestPrices = async (instrumentKeys, accessToken) => {
           const change = ltp - cp;
           const changePercent = cp > 0 ? (change / cp) * 100 : 0;
 
+          // Instead of indexing by `key` (which might be `NSE_EQ:PARAS`),
+          // index explicitly by `instrument_token` (which matches what the frontend asks for).
           prices[value.instrument_token] = {
             last_price: ltp,
             close_price: cp,

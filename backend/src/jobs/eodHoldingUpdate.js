@@ -15,7 +15,7 @@ async function convertPositionsToHoldings() {
       },
       {
         $set: {
-          holding_type: "HOLDING",
+          holding_type: "PORTFOLIO",
           updated_at: new Date()
         }
       }

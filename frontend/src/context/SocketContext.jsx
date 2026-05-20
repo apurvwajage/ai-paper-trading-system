@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { io } from 'socket.io-client';
 
 const SocketContext = createContext(null);
@@ -38,7 +38,10 @@ export const SocketProvider = ({ children }) => {
                         ltp,
                         cp,
                         change,
-                        changePercent
+                        changePercent,
+                        volume: tick.volume?.low || null,
+                        oi: tick.oi || null,
+                        depth: tick.depth || null
                     }
                 }));
             }
@@ -54,11 +57,11 @@ export const SocketProvider = ({ children }) => {
     }, []);
 
     // Helper to request a subscription if needed
-    const subscribeToStock = (symbol) => {
+    const subscribeToStock = useCallback((symbol) => {
         if (socket) {
             socket.emit("subscribeStock", symbol);
         }
-    };
+    }, [socket]);
 
     return (
         <SocketContext.Provider value={{ socket, livePrices, liveData, subscribeToStock }}>

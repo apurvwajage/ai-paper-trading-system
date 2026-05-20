@@ -8,6 +8,7 @@ export default function MainLayout() {
     const { user } = useAuth();
     const [watchlists, setWatchlists] = useState([]);
     const [activeWatchlist, setActiveWatchlist] = useState(null);
+    const [refreshTrigger, setRefreshTrigger] = useState(0);
 
     const fetchWatchlists = async () => {
         try {
@@ -26,6 +27,11 @@ export default function MainLayout() {
         }
     };
 
+    const triggerRefresh = () => {
+        fetchWatchlists();
+        setRefreshTrigger(prev => prev + 1);
+    };
+
     useEffect(() => {
         fetchWatchlists();
     }, []);
@@ -35,7 +41,7 @@ export default function MainLayout() {
             <Header
                 user={user}
                 activeWatchlist={activeWatchlist}
-                onStockAdded={fetchWatchlists}
+                onStockAdded={triggerRefresh}
             />
 
             <div className="flex flex-1 overflow-hidden">
@@ -44,7 +50,8 @@ export default function MainLayout() {
                     watchlists={watchlists}
                     activeWatchlist={activeWatchlist}
                     onWatchlistChange={setActiveWatchlist}
-                    onWatchlistAdded={fetchWatchlists}
+                    onWatchlistAdded={triggerRefresh}
+                    refreshTrigger={refreshTrigger}
                 />
 
                 {/* Right Content Area */}

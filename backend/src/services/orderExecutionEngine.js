@@ -50,43 +50,71 @@ class OrderExecutionEngine {
      ================================ */
 
   async onNewOrder(order) {
-  // 🔥 ensure price feed
-  console.log("Subscribing for:", order.instrument_key);
+    // 🔥 ensure price feed
+    console.log("Subscribing for:", order.instrument_key);
 
-  upstoxSocketInstance.subscribe_ltp([order.instrument_key]);
+    upstoxSocketInstance.subscribe_ltp([order.instrument_key]);
 
-  if (order.order_type === "MARKET") {
-    let ltp = this.latestPriceMap.get(order.instrument_key);
+    if (order.order_type === "MARKET") {
+      let ltp = this.latestPriceMap.get(order.instrument_key);
 
-    if (!ltp) {
-      try {
-        const prices = await getLatestPrices(
-          [order.instrument_key],
-          process.env.UPSTOX_ACCESS_TOKEN
-        );
+      if (!ltp) {
+        try {
+          const prices = await getLatestPrices(
+            [order.instrument_key],
+            process.env.UPSTOX_ACCESS_TOKEN
+          );
 
-        const ltpObj = prices?.[order.instrument_key];
-        if (!ltpObj || typeof ltpObj.last_price !== "number") {
-          console.error("No price available for MARKET order", order.instrument_key);
+          const ltpObj = prices?.[order.instrument_key];
+          if (!ltpObj || typeof ltpObj.last_price !== "number") {
+            console.error("No price available for MARKET order", order.instrument_key);
+            return;
+          }
+
+          ltp = ltpObj.last_price;
+          this.latestPriceMap.set(order.instrument_key, ltp);
+        } catch (err) {
+          console.error("LTP fetch failed", err);
           return;
         }
-
-        ltp = ltpObj.last_price;
-        this.latestPriceMap.set(order.instrument_key, ltp);
-      } catch (err) {
-        console.error("LTP fetch failed", err);
-        return;
       }
+
+      await this._executeOrder(order, ltp);
+      return;
     }
 
-    await this._executeOrder(order, ltp);
-    return;
-  }
+    if (order.order_type === "LIMIT") {
+      let ltp = this.latestPriceMap.get(order.instrument_key);
 
-  if (order.order_type === "LIMIT") {
-    this._registerLimitOrder(order);
+      // Attempt to grab live price if not cached
+      if (!ltp) {
+        try {
+          const prices = await getLatestPrices([order.instrument_key], process.env.UPSTOX_ACCESS_TOKEN);
+          const ltpObj = prices?.[order.instrument_key];
+          if (ltpObj && typeof ltpObj.last_price === "number") {
+            ltp = ltpObj.last_price;
+            this.latestPriceMap.set(order.instrument_key, ltp);
+          }
+        } catch (err) {
+          console.error("LTP fetch failed for LIMIT", err);
+        }
+      }
+
+      // Immediate execution check if LTP is known
+      if (ltp) {
+        const shouldExecute =
+          (order.side === "BUY" && ltp <= order.limit_price) ||
+          (order.side === "SELL" && ltp >= order.limit_price);
+
+        if (shouldExecute) {
+          await this._executeOrder(order, ltp);
+          return;
+        }
+      }
+
+      this._registerLimitOrder(order);
+    }
   }
-}
 
   /* ================================
      PRICE TICK ENTRY POINT
@@ -100,7 +128,7 @@ class OrderExecutionEngine {
     this.latestPriceMap.set(instrument_key, ltp);
 
     const orderIds = this.limitOrderMap.get(instrument_key);
-    
+
     if (!orderIds || orderIds.size === 0) return;
 
     for (const orderId of Array.from(orderIds)) {
@@ -137,9 +165,9 @@ class OrderExecutionEngine {
     set.delete(order._id.toString());
 
     if (set.size === 0) {
-        this.limitOrderMap.delete(order.instrument_key);
+      this.limitOrderMap.delete(order.instrument_key);
     }
-    }
+  }
 
   async _executeOrder(order, executionPrice) {
     await Order.updateOne(

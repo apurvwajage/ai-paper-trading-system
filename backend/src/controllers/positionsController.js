@@ -8,7 +8,7 @@ const Watchlist = require("../models/watchlist-model");
 const Order = require("../models/order-model");
 
 const upstox = require("../utils/upstoxSocketInstance");
-const {getLatestPrices} = require("../utils/latestPrice");
+const { getLatestPrices } = require("../utils/latestPrice");
 
 exports.getPositionsPage = async (req, res) => {
   try {
@@ -44,7 +44,7 @@ exports.getPositionsPage = async (req, res) => {
       merged = positions.map(h => {
         const ltpObj = positions_ltp[h.instrument_key];
 
-        const latestPrice = Number(ltpObj?.last_price ?? 0);
+        const latestPrice = Number(ltpObj?.last_price || h.avg_price || 0);
 
         return {
           ...h.toObject(),
